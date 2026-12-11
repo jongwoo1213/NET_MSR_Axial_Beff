@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite the article and this archive."
+title: "NET_MSR_Axial_Beff: data and code for the axial power-shape correction of the flow-effective delayed-neutron contribution in a circulating-fuel MSR"
+version: 1.0.0
+license: [MIT, CC-BY-4.0]
+doi: 10.5281/zenodo.XXXXXXX   # replace with the Zenodo DOI after archiving
+repository-code: "https://github.com/jongwoo1213/NET_MSR_Axial_Beff"
+authors:
+  - family-names: Lee
+    given-names: Jongwoo
+    affiliation: "Hyundai Engineering & Construction; Hanyang University"
+  - family-names: Paek
+    given-names: Seung Yop
+    affiliation: "Hyundai Engineering & Construction"
+  - family-names: Kim
+    given-names: Jihwan
+    affiliation: "Hyundai Engineering & Construction"
+preferred-citation:
+  type: article
+  title: "Quantification and Reduced-Order Correlation of the Flow-Effective Delayed-Neutron Contribution under Axial Power-Shape Bias in a Circulating-Fuel Molten Salt Reactor"
+  journal: "Nuclear Engineering and Technology"
+  authors:
+    - family-names: Lee
+      given-names: Jongwoo
+    - family-names: Paek
+      given-names: Seung Yop
+    - family-names: Kim
+      given-names: Jihwan

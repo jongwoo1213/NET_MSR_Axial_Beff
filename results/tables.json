@@ -1,0 +1,178 @@
+{
+  "table3": [
+    {
+      "dataset": "Axially segmented external drums",
+      "n": 118,
+      "dz_min": -7.545178844635727,
+      "dz_max": 7.543773760163204,
+      "d2_max": 21.521100249019142,
+      "L_min": -21.409353422581315,
+      "L_max": 26.35897580124044
+    },
+    {
+      "dataset": "Temperature gradient",
+      "n": 20,
+      "dz_min": -0.7465944219809335,
+      "dz_max": 0.6123127643662661,
+      "d2_max": 2.0452484106347137,
+      "L_min": -2.378744005618501,
+      "L_max": 1.9336684759267524
+    },
+    {
+      "dataset": "Radially asymmetric external drums (D_L2 of the r-z map)",
+      "n": 10,
+      "dz_min": -0.04567534354974146,
+      "dz_max": 0.03426971837195206,
+      "d2_max": 8.562602485156216,
+      "L_min": -0.049711908621345724,
+      "L_max": 0.3890917579672283
+    }
+  ],
+  "table4": [
+    {
+      "shape": "Largest upper/outlet-side loss",
+      "case_id": "B2_span120_10zone_bottom_bank_N06_A180",
+      "centroid_shift_cm": 7.325808588784826,
+      "upper_minus_lower_shift_percentage_points": 18.140828355171827,
+      "distortion_L2_percent": 21.502563257966578,
+      "shape_beff_loss_pcm": 26.35897580124044
+    },
+    {
+      "shape": "Largest lower/inlet-side gain",
+      "case_id": "B3_span120_10zone_top_bank_N05_A180",
+      "centroid_shift_cm": -7.545178844635727,
+      "upper_minus_lower_shift_percentage_points": -19.4235878459035,
+      "distortion_L2_percent": 21.451774898274838,
+      "shape_beff_loss_pcm": -21.409353422581315
+    },
+    {
+      "shape": "Nearly symmetric central suppression",
+      "case_id": "center_notch_060",
+      "centroid_shift_cm": 0.05214359246847029,
+      "upper_minus_lower_shift_percentage_points": 0.13636092515597797,
+      "distortion_L2_percent": 11.58167671986235,
+      "shape_beff_loss_pcm": 5.624414678895382
+    },
+    {
+      "shape": "Largest temperature-gradient loss",
+      "case_id": "case_01",
+      "centroid_shift_cm": 0.6123127643662661,
+      "upper_minus_lower_shift_percentage_points": 1.4754525149874662,
+      "distortion_L2_percent": 1.6770415591867875,
+      "shape_beff_loss_pcm": 1.9336684759267524
+    },
+    {
+      "shape": "Radially asymmetric arrangement",
+      "case_id": "case_09",
+      "centroid_shift_cm": 0.03426971837195206,
+      "upper_minus_lower_shift_percentage_points": 0.0879411664384509,
+      "distortion_L2_percent": 8.562602485156216,
+      "shape_beff_loss_pcm": 0.3890917579672283
+    }
+  ],
+  "table5": [
+    {
+      "evaluation": "Integrated-data reproduction",
+      "split": "all 118 cases",
+      "n": "118/118",
+      "a": 3.144880599056741,
+      "b": 0.14687341191616726,
+      "rmse": 1.298791563306485,
+      "max_abs_error": 3.759388931019941,
+      "r2": 0.9917135060323207
+    },
+    {
+      "evaluation": "Five-segment resolution test",
+      "split": "train 10-segment cases, test 5-segment cases",
+      "n": "44/74",
+      "a": 3.140045130642041,
+      "b": 0.14348644364026644,
+      "rmse": 1.3701737673110654,
+      "max_abs_error": 3.798867841346264,
+      "r2": 0.982629674564881
+    },
+    {
+      "evaluation": "Ten-segment resolution test",
+      "split": "train 5-segment cases, test 10-segment cases",
+      "n": "74/44",
+      "a": 3.1553794314067214,
+      "b": 0.15309840352797668,
+      "rmse": 1.1878775273106708,
+      "max_abs_error": 2.956456065917809,
+      "r2": 0.9961142938382792
+    },
+    {
+      "evaluation": "Arrangement-type holdout",
+      "split": "leave one of 16 arrangement types out",
+      "n": "variable/118",
+      "a": NaN,
+      "b": NaN,
+      "rmse": 1.3211467804305541,
+      "max_abs_error": 3.7917649310768575,
+      "r2": 0.9914257914565272
+    }
+  ],
+  "text": {
+    "a_exact": 3.144880599056741,
+    "b_exact": 0.14687341191616726,
+    "dz_only_slope": 3.139458112854826,
+    "dz_only_rmse": 2.374094674883327,
+    "dz_only_r2": 0.9723122306419224,
+    "upper_slope": 3.5458966149494113,
+    "lower_slope": 2.743184351443818,
+    "max_direct_minus_fourier_shape_change_pcm_regression_set": 0.1506448861960692,
+    "max_direct_minus_fourier_shape_change_pcm_all": 0.1506448861960692,
+    "max_direct_minus_fourier_absolute_pcm": 0.8304329801956101,
+    "uncertainty": {
+      "a": 3.144880599056741,
+      "b": 0.14687341191616726,
+      "se_a": 0.02674667794286642,
+      "se_b": 0.008912190443286524,
+      "ci95_a": [
+        3.0919221767298657,
+        3.1978390213836168
+      ],
+      "ci95_b": [
+        0.12922727483845994,
+        0.16451954899387458
+      ],
+      "bootstrap_ci95_a": [
+        3.093960476927388,
+        3.1968067330537537
+      ],
+      "bootstrap_ci95_b": [
+        0.1299348058194057,
+        0.16509714015744154
+      ],
+      "corr_ab": 0.012301834547167548
+    },
+    "reference_circulation_loss_pcm": [
+      243.0,
+      243.173,
+      243.765,
+      243.936,
+      244.052,
+      244.415,
+      244.561,
+      244.717
+    ]
+  },
+  "table6": {
+    "delta_zP_final_cm": 7.3258085888,
+    "D_L2_final_percent": 21.5025632579,
+    "beff_loss_final_pcm": 26.196948099659,
+    "beff_reference_pcm": 485.628398927969,
+    "beff_final_pcm": 459.43145082831,
+    "power_min": 0.941809017050813,
+    "power_final_shape_on": 0.983742740950203,
+    "power_final_shape_off": 1.0,
+    "rho_shape_final_pcm": -26.196948099659,
+    "rho_thermal_final_pcm": 26.1419721209211,
+    "rho_effective_final_pcm": -0.0549759787378545,
+    "T_core_final_C": 647.579447025841,
+    "T_primary_final_C": 598.391671542547,
+    "T_secondary_final_C": 549.199395736168,
+    "Q_HX_final_MW": 98.3845516127574,
+    "Q_load_final_MW": 98.3987914723364
+  }
+}

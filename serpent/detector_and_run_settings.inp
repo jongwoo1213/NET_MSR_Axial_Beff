@@ -1,0 +1,43 @@
+% Serpent 2.1.29 detector and run cards used in the power-shape campaigns.
+% These cards are appended to the reference reactor input, which is not public
+% (see serpent/README.md). <FUEL> stands for the fuel-salt material name.
+% Active core: -63.49 <= z <= +63.49 cm (H = 126.98 cm); x = (z + 63.49) / 126.98.
+
+/************************
+ *  Axial detectors     *
+ ************************/
+
+% 100 uniform bins over the active height (temperature-gradient campaign; diagnostic elsewhere)
+det pz_active dr -8 void dm <FUEL>
+    dz -63.49 63.49 100
+
+% 200 uniform bins over the active height: phi(z), z_P and D_L2 of the external-drum campaigns
+det pz_mesh_200 dr -8 void dm <FUEL>
+    dz -63.49 63.49 200
+
+% Five macro bins (screening only)
+det pz_macro_005 dr -8 void dm <FUEL>
+    dz -63.49 63.49 5
+
+% r-z campaign only: Cartesian fission-energy mesh, 45 x 45 x 40 bins over the active
+% core; the x-y extent (<XY>) is part of the withheld geometry. The mesh is rebinned
+% into 24 equal-width radial annuli in post-processing.
+% det pxyz_active dr -8 void dm <FUEL>
+%     dx -<XY> <XY> 45
+%     dy -<XY> <XY> 45
+%     dz -63.49 63.49 40
+
+/************************
+ *    Run parameters    *
+ ************************/
+
+set acelib "<path>/sss_endf80.xsdata"      % ENDF/B-VIII.0 continuous-energy library
+set bc 1
+set power 100E6
+% External-drum campaigns (118 cases):
+set seed <SEED>                            % per case, see data/case_matrix.csv
+set ifp 30
+set his 1
+set pop 1000000 100 50                     % 1e6 histories/cycle, 100 active, 50 inactive
+% Temperature-gradient (20) and r-z (10) campaigns used instead:
+% set pop 1000000 100 20                   % 20 inactive cycles, default seed, no ifp card
