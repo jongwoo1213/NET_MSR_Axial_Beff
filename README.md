@@ -1,5 +1,7 @@
 # NET_MSR_Axial_Beff
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25096268.svg)](https://doi.org/10.5281/zenodo.25096268)
+
 Data and code for
 
 > J. Lee, S.Y. Paek, J. Kim, *Quantification and reduced-order correlation of the flow-effective
@@ -68,4 +70,4 @@ the core radius.
 ## License
 
 Code: MIT (see `LICENSE`). Data in `data/` and `results/`: CC BY 4.0.
-Please cite the article and the archived release (see `CITATION.cff`).
+Please cite the article and the archived release, https://doi.org/10.5281/zenodo.25096268 (all versions; see `CITATION.cff`).
