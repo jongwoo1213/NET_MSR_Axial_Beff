@@ -1,0 +1,28 @@
+{
+  "title": "NET_MSR_Axial_Beff: data and code for the axial power-shape correction of the flow-effective delayed-neutron contribution in a circulating-fuel MSR",
+  "upload_type": "software",
+  "description": "Data and code accompanying the manuscript \"Quantification and Reduced-Order Correlation of the Flow-Effective Delayed-Neutron Contribution under Axial Power-Shape Bias in a Circulating-Fuel Molten Salt Reactor\" (Nuclear Engineering and Technology, under review). Includes the axial power shapes and Serpent delayed-neutron data of 148 analysis states, post-processing code that reproduces the manuscript tables and figures, a Simulink system model, and Serpent detector and run settings. Code is MIT licensed; data in data/ and results/ are CC BY 4.0. The Serpent reference reactor input is not included (restricted design data).",
+  "creators": [
+    {
+      "name": "Lee, Jongwoo",
+      "affiliation": "Hyundai Engineering & Construction; Hanyang University"
+    },
+    {
+      "name": "Paek, Seung Yop",
+      "affiliation": "Hyundai Engineering & Construction"
+    },
+    {
+      "name": "Kim, Jihwan",
+      "affiliation": "Hyundai Engineering & Construction"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "molten salt reactor",
+    "delayed neutron precursor",
+    "axial power distribution",
+    "Serpent",
+    "Simulink"
+  ],
+  "access_right": "open"
+}
