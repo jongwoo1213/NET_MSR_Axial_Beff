@@ -28,11 +28,11 @@ def case_matrix():
     return {(r["campaign"], r["case_id"]): r for r in read_csv("case_matrix.csv")}
 
 
-def delayed_data():
+def delayed_data(name="delayed_neutron_data.csv", key=("campaign", "case_id")):
     """(campaign, case_id) -> dict(betas[6], lambdas[6], beta_total, keff)."""
     out = {}
-    for r in read_csv("delayed_neutron_data.csv"):
-        out[(r["campaign"], r["case_id"])] = {
+    for r in read_csv(name):
+        out[tuple(r[k] for k in key)] = {
             "beta_total": num(r["beta_total"]),
             "beta_total_relerr": num(r["beta_total_relerr"]),
             "betas": np.array([num(r[f"beta_{i}"]) for i in range(1, 7)]),
@@ -42,11 +42,11 @@ def delayed_data():
     return out
 
 
-def axial_profiles():
+def axial_profiles(name="axial_profiles.csv", key=("campaign", "case_id")):
     """(campaign, case_id) -> dict of numpy arrays z_mid, dz, x, dx, phi, relerr."""
     rows = defaultdict(list)
-    for r in read_csv("axial_profiles.csv"):
-        rows[(r["campaign"], r["case_id"])].append(r)
+    for r in read_csv(name):
+        rows[tuple(r[k] for k in key)].append(r)
     out = {}
     for key, bins in rows.items():
         bins.sort(key=lambda b: int(b["bin"]))
@@ -95,6 +95,23 @@ def collapsed_profile(rz):
     col = rz["power_fraction"].sum(axis=0)
     phi = col / (col.sum() * rz["dx"])
     return {"z_mid": rz["z_mid"], "dz": rz["dx"] * H_CM, "x": rz["x"], "dx": rz["dx"], "phi": phi}
+
+
+def seed_replicates():
+    """Extra seeds of R1-07: (cases, profiles, delayed), keyed by (replicate, case_id)."""
+    key = ("replicate", "case_id")
+    cases = {tuple(r[k] for k in key): r for r in read_csv("seed_replicate_cases.csv")}
+    return (cases, axial_profiles("seed_replicate_axial_profiles.csv", key),
+            delayed_data("seed_replicate_delayed_neutron_data.csv", key))
+
+
+def importance_weights():
+    """R1-09: case_id -> weights of the 20 equal active-core layers, bottom (inlet) to top."""
+    rows = defaultdict(list)
+    for r in read_csv("importance_weights.csv"):
+        rows[r["case_id"]].append(r)
+    return {cid: np.array([num(r["weight"]) for r in sorted(v, key=lambda r: int(r["layer"]))])
+            for cid, v in rows.items()}
 
 
 def published_metrics():

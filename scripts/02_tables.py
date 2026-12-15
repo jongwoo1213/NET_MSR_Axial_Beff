@@ -65,7 +65,7 @@ def main():
     dz, d2, y = arr(ext, "centroid_shift_cm"), arr(ext, "distortion_L2_percent"), arr(ext, "shape_beff_loss_pcm")
     t5 = regression.validation_table(dz, d2, y, np.array([r["zone_count"] for r in ext]), arr(ext, "family"))
     out["table5"] = t5
-    md += ["\n## Table 5 Fitting and holdout-validation performance of the reduced-order correlation\n",
+    md += ["\n## Table 5 Fitting and internal holdout performance of the reduced-order correlation\n",
            "| Evaluation | Split | Training/test n | a [pcm/cm] | b [pcm/%] | RMSE [pcm] | Maximum error [pcm] | R^2 |",
            "|---|---|---|---|---|---|---|---|"]
     for r in t5:

@@ -11,6 +11,8 @@ Data and code for
 The repository holds every number needed to reproduce the manuscript results from the Serpent
 outputs onward: axial power shapes of all 148 analysis states, the static delayed-neutron data
 (β_i, λ_i) of each state, the case matrix, the post-processing code, and the Simulink model.
+The revision (R1) adds two further seeds of a reference and eight drum configurations and the
+axial importance weights of three states, with the scripts that use them.
 The Serpent reference reactor input is not included (see [Scope of release](#scope-of-release)).
 
 ## Quick start
@@ -21,6 +23,9 @@ python scripts/01_case_metrics.py    # 148 cases: Δz_P, D_L2, β_flow, L_β; co
 python scripts/02_tables.py          # Tables 3-6, a and b with 95% intervals, holdout tests
 python scripts/03_supplementary_S1.py  # Supplementary S1: group-wise kernel and convergence
 python scripts/04_figures.py         # data of Figures 4-8
+python scripts/05_seed_and_bin_sensitivity.py  # Section 3.3: seed spread, seed replacement, bin merging
+python scripts/06_importance_weighting.py      # Section 4.5: L_β with axial importance weights
+python scripts/07_text_statistics.py           # other statistics quoted in Sections 3.2-4.2
 ```
 
 Outputs are written to `results/`. `01_case_metrics.py` exits with status 0 only if every
@@ -29,7 +34,9 @@ recomputed quantity agrees with `data/case_metrics_published.csv` to within 1e-6
 
 Expected key results: L_β = 3.1449 Δz_P + 0.1469 D_L2 (RMSE 1.299 pcm, R² 0.9917, n = 118);
 largest outlet-side loss +26.359 pcm at Δz_P = +7.326 cm; largest inlet-side gain −21.409 pcm
-at Δz_P = −7.545 cm.
+at Δz_P = −7.545 cm. Replacing the repeated cases with another seed changes a and b by less than
+0.1%, and merging the 200 bins to 50 by less than 0.4%. With state-specific importance weights the
+two extreme losses change by −6.33 and +19.46 pcm.
 
 ## Contents
 
@@ -37,7 +44,7 @@ at Δz_P = −7.545 cm.
 |---|---|
 | `data/` | CSV data; column definitions in [`data/README.md`](data/README.md) |
 | `src/beff_shape/` | `kernel.py` plug-flow precursor kernel (direct and Fourier), `metrics.py` Δz_P and D_L2, `regression.py` correlation, holdout and bootstrap, `pipeline.py` case-level recomputation, `data.py` readers |
-| `scripts/` | reproduction scripts listed above |
+| `scripts/` | reproduction scripts listed above; each writes its output to `results/` |
 | `simulink/` | Simulink model of the system example (MATLAB R2025a, Simulink 25.1); see [`simulink/README.md`](simulink/README.md) |
 | `serpent/` | Serpent 2.1.29 detector and run cards, and the generator of the case-specific drum-rotation cards; see [`serpent/README.md`](serpent/README.md) |
 
@@ -58,7 +65,8 @@ cross-check. The derivation and convergence checks are in Supplementary Material
 
 Released: all post-processed Serpent results used in the paper (power shapes, β_i, λ_i, k_eff,
 their relative errors), the case matrix, the detector and run settings, all post-processing code,
-and the Simulink model.
+and the Simulink model. For the importance weighting, only the weights of the 20 active-core layers
+are released, not the Serpent sensitivity inputs or outputs.
 
 Withheld: the Serpent reference reactor input, that is, the fuel-salt composition and the core,
 reflector and control-drum geometry. These belong to the reference reactor design data, whose

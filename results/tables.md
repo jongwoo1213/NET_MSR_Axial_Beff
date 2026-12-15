@@ -18,7 +18,7 @@
 | Largest temperature-gradient loss | case_01 | +0.612 | +1.475 | 1.677 | +1.934 |
 | Radially asymmetric arrangement | case_09 | +0.034 | - | 8.563 | +0.389 |
 
-## Table 5 Fitting and holdout-validation performance of the reduced-order correlation
+## Table 5 Fitting and internal holdout performance of the reduced-order correlation
 
 | Evaluation | Split | Training/test n | a [pcm/cm] | b [pcm/%] | RMSE [pcm] | Maximum error [pcm] | R^2 |
 |---|---|---|---|---|---|---|---|

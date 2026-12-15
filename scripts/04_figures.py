@@ -16,11 +16,19 @@ import numpy as np  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from beff_shape import data, pipeline, regression  # noqa: E402
 
-COLORS = {"external_drum_5zone": "#2D6A9F", "external_drum_high_distortion": "#C66A2B",
-          "temperature_gradient": "#6C7A89", "drum_asymmetry_rz": "#7A5195"}
-LABELS = {"external_drum_5zone": "External drums, initial campaign (46)",
-          "external_drum_high_distortion": "External drums, extended campaign (72)",
-          "temperature_gradient": "Temperature gradient (20)", "drum_asymmetry_rz": "Radially asymmetric drums (10)"}
+# Figures 5 and 6 group the external-drum cases by their number of axial segments (74 five-segment,
+# 44 ten-segment), not by the calculation campaign; the extended campaign holds 28 five-segment cases.
+COLORS = {"5": "#2D6A9F", "10": "#C66A2B", "temperature_gradient": "#6C7A89"}
+LABELS = {"5": "External drums, five segments", "10": "External drums, ten segments",
+          "temperature_gradient": "Temperature gradient"}
+
+
+def group(r):
+    return r["zone_count"] if r["in_regression_set"] else r["campaign"]
+
+
+def label(g, rows):
+    return f"{LABELS[g]} ({sum(group(r) == g for r in rows)})"
 
 
 def save(fig, name):
@@ -52,11 +60,11 @@ def figure4(rows, profiles, cases):
 def figure5(rows):
     axial = [r for r in rows if r["campaign"] != "drum_asymmetry_rz"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
-    for camp in ("temperature_gradient", "external_drum_5zone", "external_drum_high_distortion"):
-        s = [r for r in axial if r["campaign"] == camp]
+    for g in ("temperature_gradient", "5", "10"):
+        s = [r for r in axial if group(r) == g]
         L = [r["shape_beff_loss_pcm"] for r in s]
-        axes[0].scatter([r["distortion_L2_percent"] for r in s], L, s=14, color=COLORS[camp], label=LABELS[camp])
-        axes[1].scatter([r["upper_minus_lower_shift_percentage_points"] for r in s], L, s=14, color=COLORS[camp])
+        axes[0].scatter([r["distortion_L2_percent"] for r in s], L, s=14, color=COLORS[g], label=label(g, axial))
+        axes[1].scatter([r["upper_minus_lower_shift_percentage_points"] for r in s], L, s=14, color=COLORS[g])
     axes[0].set_xlabel("D_L2 [%]")
     axes[1].set_xlabel("Upper-minus-lower power shift [percentage points]")
     axes[0].set_ylabel("L_β [pcm] (positive = loss)")
@@ -74,9 +82,9 @@ def figure6(rows):
     c = regression.fit(dz, d2, y)
     pred = regression.predict(c, dz, d2)
     fig, ax = plt.subplots(figsize=(5, 5))
-    for camp in ("external_drum_5zone", "external_drum_high_distortion"):
-        m = np.array([r["campaign"] == camp for r in ext])
-        ax.scatter(y[m], pred[m], s=14, color=COLORS[camp], label=LABELS[camp])
+    for g in ("5", "10"):
+        m = np.array([group(r) == g for r in ext])
+        ax.scatter(y[m], pred[m], s=14, color=COLORS[g], label=label(g, ext))
     lim = [min(y.min(), pred.min()) - 1, max(y.max(), pred.max()) + 1]
     ax.plot(lim, lim, color="0.4", lw=0.8)
     s = regression.scores(y, pred)

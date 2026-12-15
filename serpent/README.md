@@ -29,6 +29,15 @@ any external-drum case; the drum pad geometry appears as placeholders.
 per case. The temperature-gradient and r-z campaigns used 100 active and 20 inactive cycles with the
 default seed. In all campaigns β_i and λ_i are the Serpent `BETA_EFF` and `LAMBDA` outputs.
 
+## Revision runs (R1)
+
+- Seed replicates (`data/seed_replicate_*.csv`): the inputs of the reference and eight states with
+  only the `set seed` card changed (202612121, 202612122); run settings as for the external drums.
+- Importance weights (`data/importance_weights.csv`): the reference and the two extreme states
+  with the fuel salt divided into axial material zones of the same composition, a nu-fission
+  detector for each zone, and a `sens` card for the sensitivity of k_eff to nu of each zone.
+  The other cards are unchanged. These inputs contain the reference geometry and are withheld.
+
 ## From Serpent output to the CSV files
 
 - `phi`: the `DETpz_mesh_200` (or `DETpz_active`) score divided by the bin height and normalized to
