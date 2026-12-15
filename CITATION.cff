@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these data or code, please cite the article and this archive. Code: MIT; data in data/ and results/: CC BY 4.0."
 title: "NET_MSR_Axial_Beff: data and code for the axial power-shape correction of the flow-effective delayed-neutron contribution in a circulating-fuel MSR"
-version: 1.0.1
+version: 1.1.0
 doi: 10.5281/zenodo.25096268
 license: MIT
 repository-code: "https://github.com/jongwoo1213/NET_MSR_Axial_Beff"
